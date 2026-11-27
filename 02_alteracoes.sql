@@ -11,7 +11,6 @@
     -- #=========================================================#
 
     -- #region ALTERAÇÃO NAS COLUNAS DO BANCO DE DADOS
-
         -- #region USUARIO    
             ALTER TABLE usuario
                             ADD CONSTRAINT check_privacidade_perfil CHECK (privacidade_perfil IN ('público', 'privado')),
@@ -287,7 +286,6 @@
                 -- Restriþ§es de chave estrangeira:
                 --     "sessao_jogo_id_biblioteca_fkey" FOREIGN KEY (id_biblioteca) REFERENCES biblioteca(id_biblioteca) ON DELETE CASCADE
         -- #endregion
-    
     -- #endregion
 
     -- #=========================================================#
