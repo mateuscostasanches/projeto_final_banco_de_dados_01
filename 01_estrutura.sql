@@ -122,19 +122,19 @@
 
     -- #=========================================================#
 
-        CREATE TABLE biblioteca
-        (
-            id_biblioteca       SERIAL    PRIMARY KEY,
-            id_usuario          INTEGER      NOT NULL,
-            id_jogo             INTEGER      NOT NULL,
-            data_aquisicao      DATE         NOT NULL DEFAULT CURRENT_DATE,
-            tempo_total_minutos INTEGER      NOT NULL DEFAULT 0,
-            status_item         VARCHAR(20)  NOT NULL DEFAULT 'ativo',
+            CREATE TABLE biblioteca
+            (
+                id_biblioteca       SERIAL    PRIMARY KEY,
+                id_usuario          INTEGER      NOT NULL,
+                id_jogo             INTEGER      NOT NULL,
+                data_aquisicao      DATE         NOT NULL DEFAULT CURRENT_DATE,
+                tempo_total_minutos INTEGER      NOT NULL DEFAULT 0,
+                status_item         VARCHAR(20)  NOT NULL DEFAULT 'ativo',
 
-            UNIQUE (id_usuario, id_jogo),
-            FOREIGN KEY (id_jogo) REFERENCES jogo (id_jogo),
-            FOREIGN KEY (id_usuario) REFERENCES usuario (id_usuario)
-        );
+                UNIQUE (id_usuario, id_jogo),
+                FOREIGN KEY (id_jogo) REFERENCES jogo (id_jogo),
+                FOREIGN KEY (id_usuario) REFERENCES usuario (id_usuario)
+            );
 
     -- #=========================================================#
 
@@ -149,5 +149,27 @@
             FOREIGN KEY (id_biblioteca) REFERENCES biblioteca (id_biblioteca) ON DELETE CASCADE
         );
 -- #endregion
+
+    -- #=========================================================#
+
+    -- #region RESULTADO PSQL
+
+    -- projeto_final_bd01=# \dt
+    --                    List of tables
+    --  Esquema |     Nome      |  Tipo  |   Dono
+    -- ---------+---------------+--------+----------
+    --  public  | biblioteca    | tabela | postgres
+    --  public  | compra        | tabela | postgres
+    --  public  | desenvolvedor | tabela | postgres
+    --  public  | genero        | tabela | postgres
+    --  public  | item_compra   | tabela | postgres
+    --  public  | jogo          | tabela | postgres
+    --  public  | jogo_genero   | tabela | postgres
+    --  public  | pagamento     | tabela | postgres
+    --  public  | sessao_jogo   | tabela | postgres
+    --  public  | usuario       | tabela | postgres
+    -- (10 linhas)
+
+-- #endregion 
 
     -- #=========================================================#
