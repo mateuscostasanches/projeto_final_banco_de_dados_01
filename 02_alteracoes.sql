@@ -54,7 +54,7 @@
             --     "usuario_pkey" PRIMARY KEY, btree (id_usuario)
             --     "usuario_email_usuario_key" UNIQUE CONSTRAINT, btree (email_usuario)
             --     "usuario_nome_usuario_key" UNIQUE CONSTRAINT, btree (nome_usuario)
-            -- Restriþ§es de verificaþÒo:
+            -- Restrições de verificação:
             --     "check_privacidade_perfil" CHECK (privacidade_perfil::text = ANY (ARRAY['público'::character varying, 'privado'::character varying]::text[]))
             --     "check_saldo_carteira" CHECK (saldo_carteira >= 0.00)
             --     "check_status_perfil" CHECK (status_perfil::text = ANY (ARRAY['ativo'::character varying, 'inativo'::character varying, 'banido'::character varying]::text[]))
@@ -111,6 +111,45 @@
             --     TABLE "item_compra" CONSTRAINT "item_compra_id_jogo_fkey" FOREIGN KEY (id_jogo) REFERENCES jogo(id_jogo)
             --     TABLE "jogo_genero" CONSTRAINT "jogo_genero_id_jogo_fkey" FOREIGN KEY (id_jogo) REFERENCES jogo(id_jogo) ON DELETE CASCADE
         -- #endregion 
+    
+    -- #=========================================================#
+
+        -- #region COMPRA
+            ALTER TABLE compra 
+                            ADD CONSTRAINT compra_id_usuario_fkey FOREIGN KEY (id_usuario) REFERENCES usuario (id_usuario);
+
+            -- antes das alterações:
+                --                                                Tabela "public.compra"
+                --     Coluna     |            Tipo             | Ordenação | Pode ser nulo |                  Padrão
+                -- ---------------+-----------------------------+-----------+---------------+-------------------------------------------
+                --  id_compra     | integer                     |           | not null      | nextval('compra_id_compra_seq'::regclass)
+                --  id_usuario    | integer                     |           | not null      |
+                --  valor_total   | numeric(10,2)               |           | not null      | 0.00
+                --  status_compra | character varying(20)       |           | not null      | 'pendente'::character varying
+                --  data_compra   | timestamp without time zone |           | not null      | CURRENT_TIMESTAMP
+                -- índices:
+                --     "compra_pkey" PRIMARY KEY, btree (id_compra)
+                -- Referenciada por:
+                --     TABLE "item_compra" CONSTRAINT "item_compra_id_compra_fkey" FOREIGN KEY (id_compra) REFERENCES compra(id_compra) ON DELETE CASCADE
+                --     TABLE "pagamento" CONSTRAINT "pagamento_id_compra_fkey" FOREIGN KEY (id_compra) REFERENCES compra(id_compra)
+
+            -- depois das alterações:
+                --                                                Tabela "public.compra"
+                --     Coluna     |            Tipo             | Ordenação | Pode ser nulo |                  Padrão
+                -- ---------------+-----------------------------+-----------+---------------+-------------------------------------------
+                --  id_compra     | integer                     |           | not null      | nextval('compra_id_compra_seq'::regclass)
+                --  id_usuario    | integer                     |           | not null      |
+                --  valor_total   | numeric(10,2)               |           | not null      | 0.00
+                --  status_compra | character varying(20)       |           | not null      | 'pendente'::character varying
+                --  data_compra   | timestamp without time zone |           | not null      | CURRENT_TIMESTAMP
+                -- índices:
+                --     "compra_pkey" PRIMARY KEY, btree (id_compra)
+                -- Restrições de chave estrangeira:
+                --     "compra_id_usuario_fkey" FOREIGN KEY (id_usuario) REFERENCES usuario(id_usuario)
+                -- Referenciada por:
+                --     TABLE "item_compra" CONSTRAINT "item_compra_id_compra_fkey" FOREIGN KEY (id_compra) REFERENCES compra(id_compra) ON DELETE CASCADE
+                --     TABLE "pagamento" CONSTRAINT "pagamento_id_compra_fkey" FOREIGN KEY (id_compra) REFERENCES compra(id_compra)
+        -- #endregion
 
     -- #=========================================================#
 
@@ -202,6 +241,7 @@
                             ADD COLUMN avaliacao_comentario  VARCHAR(1000),
                             ADD COLUMN data_avaliacao            TIMESTAMP,
                             ADD CONSTRAINT check_avaliacao_nota CHECK (avaliacao_nota BETWEEN 1 AND 5),
+                            ADD CONSTRAINT biblioteca_id_usuario_fkey FOREIGN KEY (id_usuario) REFERENCES usuario (id_usuario), 
                             ADD CONSTRAINT check_avaliacao_consistente CHECK ((avaliacao_nota IS NULL AND avaliacao_comentario IS NULL AND data_avaliacao IS NULL)
                                                                                                     OR (avaliacao_nota IS NOT NULL AND data_avaliacao IS NOT NULL));
 
@@ -220,6 +260,7 @@
                 --     "biblioteca_id_usuario_id_jogo_key" UNIQUE CONSTRAINT, btree (id_usuario, id_jogo)
                 -- Restrições de chave estrangeira:
                 --     "biblioteca_id_jogo_fkey" FOREIGN KEY (id_jogo) REFERENCES jogo(id_jogo)
+                --     "biblioteca_id_usuario_fkey" FOREIGN KEY (id_usuario) REFERENCES usuario(id_usuario)
                 -- Referenciada por:
                 --     TABLE "sessao_jogo" CONSTRAINT "sessao_jogo_id_biblioteca_fkey" FOREIGN KEY (id_biblioteca) REFERENCES biblioteca(id_biblioteca) ON DELETE CASCADE
 
