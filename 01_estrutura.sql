@@ -2,7 +2,7 @@
 --     #=========================================================#
 --     @  PROJETO FINAL DA DISCIPLINA DE BANCO DE DADOS I        @
 --     @  SISTEMA DE BANCO DE DADOS: LOJA DE VIDEOGAMES          @
---     @  DOCENTE: MATEUS COSTA SANCHES                          @
+--     @  DISCENTE: MATEUS COSTA SANCHES                         @
 --     @  PRONTUÁRIO: BI3032558                                  @
 --     #=========================================================#
 --     @  01_estrutura.sql - CRIAÇÃO DAS TABELAS DO BANCO        @
@@ -95,11 +95,11 @@
 
         CREATE TABLE item_compra
         (
-            id_compra       INTEGER        NOT NULL,
-            id_jogo         INTEGER        NOT NULL,
-            preco_unitario  DECIMAL(10,2)  NOT NULL,
-            desconto        DECIMAL(10,2)  NOT NULL DEFAULT 0.00,
-            status_item     VARCHAR(20)    NOT NULL DEFAULT 'ativo',
+            id_compra              INTEGER        NOT NULL,
+            id_jogo                INTEGER        NOT NULL,
+            preco_unitario         DECIMAL(10,2)  NOT NULL,
+            desconto               DECIMAL(10,2)  NOT NULL DEFAULT 0.00,
+            status_item_compra     VARCHAR(20)    NOT NULL DEFAULT 'ativo',
 
             PRIMARY KEY (id_compra, id_jogo),
             FOREIGN KEY (id_jogo) REFERENCES jogo (id_jogo),
@@ -149,27 +149,5 @@
             FOREIGN KEY (id_biblioteca) REFERENCES biblioteca (id_biblioteca) ON DELETE CASCADE
         );
 -- #endregion
-
-    -- #=========================================================#
-
-    -- #region RESULTADO PSQL
-
-    -- projeto_final_bd01=# \dt
-    --                    List of tables
-    --  Esquema |     Nome      |  Tipo  |   Dono
-    -- ---------+---------------+--------+----------
-    --  public  | biblioteca    | tabela | postgres
-    --  public  | compra        | tabela | postgres
-    --  public  | desenvolvedor | tabela | postgres
-    --  public  | genero        | tabela | postgres
-    --  public  | item_compra   | tabela | postgres
-    --  public  | jogo          | tabela | postgres
-    --  public  | jogo_genero   | tabela | postgres
-    --  public  | pagamento     | tabela | postgres
-    --  public  | sessao_jogo   | tabela | postgres
-    --  public  | usuario       | tabela | postgres
-    -- (10 linhas)
-
--- #endregion 
 
     -- #=========================================================#

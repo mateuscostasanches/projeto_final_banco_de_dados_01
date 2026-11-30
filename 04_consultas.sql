@@ -2,7 +2,7 @@
 --     #=========================================================#
 --     @  PROJETO FINAL DA DISCIPLINA DE BANCO DE DADOS I        @
 --     @  SISTEMA DE BANCO DE DADOS: LOJA DE VIDEOGAMES          @
---     @  DOCENTE: MATEUS COSTA SANCHES                          @
+--     @  DISCENTE: MATEUS COSTA SANCHES                         @
 --     @  PRONTUÁRIO: BI3032558                                  @
 --     #-========================================================#
 --     @  04_consultas.sql - CONSULTAS DOS DADOS DO BANCO        @
@@ -16,19 +16,7 @@
     
         SELECT id_usuario, nome_usuario, email_usuario, status_perfil, pais 
         FROM usuario 
-        HERE status_perfil = 'ativo' AND pais = 'Brasil';
-
-        -- Resultado da Consulta:
-            --  id_usuario | nome_usuario  |       email_usuario       | status_perfil |  pais
-            -- ------------+---------------+---------------------------+---------------+--------
-            --           1 | lucas_silva   | lucas.silva@exemplo.com   | ativo         | Brasil
-            --           2 | ana_pereira   | ana.pereira@exemplo.com   | ativo         | Brasil
-            --           5 | diego_alves   | diego.alves@exemplo.com   | ativo         | Brasil
-            --           7 | julia_martins | julia.martins@exemplo.com | ativo         | Brasil
-            --           8 | pedro_santos  | pedro.santos@exemplo.com  | ativo         | Brasil
-            --          13 | larissa_matos | larissa.matos@exemplo.com | ativo         | Brasil
-            --          15 | enzo_barros   | enzo.barros@exemplo.com   | ativo         | Brasil
-            -- (7 linhas)
+        WHERE status_perfil = 'ativo' AND pais = 'Brasil';
 
     -- #=========================================================#
 
@@ -39,20 +27,6 @@
         FROM jogo j JOIN desenvolvedor d ON j.id_desenvolvedor = d.id_desenvolvedor
         WHERE j.data_lancamento BETWEEN '2026-01-01' AND '2026-06-30';
 
-        -- Resultado da consulta:
-            --       nome_jogo      | preco_jogo | data_lancamento | nome_desenvolvedor
-            -- ---------------------+------------+-----------------+--------------------
-            --  Sombras de Solaria  |     139.90 | 2026-04-10      | Estúdio Aurora
-            --  Sangue e Aço        |     169.90 | 2026-02-27      | Kurogane Works
-            --  Colônia Estelar     |     119.50 | 2026-01-18      | Valhalla Byte
-            --  Fjord Defenders     |      79.90 | 2026-05-21      | Valhalla Byte
-            --  Jardim das Marés    |      59.90 | 2026-03-02      | Sol Nascente Lab
-            --  Pequenos Passos     |      29.90 | 2026-04-28      | Sol Nascente Lab
-            --  Capoeira Cósmica    |      94.90 | 2026-06-18      | Sol Nascente Lab
-            --  Torre do Relojoeiro |      64.90 | 2026-06-30      | Aether Forge
-            --  Vinhedo Encantado   |      39.90 | 2026-03-25      | Mistral Games
-            -- (9 linhas)
-
     -- #=========================================================#
        
         -- Q-003: Retornar pagamentos que não foram aprovados (que
@@ -61,20 +35,6 @@
         SELECT * FROM pagamento
         WHERE status_pagamento IN ('pendente', 'estornado')
         ORDER BY valor_pago ASC;
-
-        -- Resultado da consulta:
-            --  id_pagamento | id_compra | metodo_pagamento | valor_pago | status_pagamento |   data_pagamento
-            -- --------------+-----------+------------------+------------+------------------+---------------------
-            --             6 |         6 | cartao_debito    |      59.90 | estornado        | 2026-04-05 10:00:00
-            --            14 |        14 | cartao_credito   |      79.90 | estornado        | 2026-06-09 10:00:00
-            --            13 |        13 | cartao_credito   |      94.90 | estornado        | 2026-06-24 09:00:00
-            --             5 |         5 | boleto           |     119.50 | pendente         | 2026-11-10 11:31:00
-            --            30 |        30 | boleto           |     129.00 | pendente         | 2026-11-22 08:16:00
-            --            17 |        17 | pix              |     129.00 | estornado        | 2026-08-18 12:00:00
-            --            20 |        20 | pix              |     139.80 | estornado        | 2026-10-05 15:20:00
-            --            29 |        29 | boleto           |     159.90 | pendente         | 2026-11-20 10:01:00
-            --            15 |        15 | cartao_debito    |     159.90 | estornado        | 2026-07-14 10:30:00
-            -- (9 linhas)
 
     -- #=========================================================#
         
@@ -85,16 +45,6 @@
         FROM jogo
         WHERE nome_jogo LIKE 'C%';
 
-        -- Resultado da Consulta:
-            --       nome_jogo      | preco_jogo | classificacao_etaria
-            -- ---------------------+------------+----------------------
-            --  Crônicas de Solaria |     149.90 | 14+
-            --  Corrida Neon 2099   |      89.90 | 12+
-            --  Colônia Estelar     |     119.50 | 10+
-            --  Capoeira Cósmica    |      94.90 | 12+
-            --  Cidade Pixelada     |      54.90 | livre
-            -- (5 linhas)
-
     -- #=========================================================#
         
         -- Q-005: Retornar o nome, o usuário, o desenvolvedor e o
@@ -104,18 +54,8 @@
         FROM biblioteca b JOIN jogo j ON b.id_jogo = j.id_jogo
         JOIN desenvolvedor d ON j.id_desenvolvedor = d.id_desenvolvedor
         JOIN usuario u ON b.id_usuario = u.id_usuario
-        ORDER BY b.tempo_total_minutos DESC
+        ORDER BY b.tempo_total_minutos DESC, b.id_biblioteca
         LIMIT 5;
-
-        -- Resultado da Consulta:
-            --       nome_jogo      |  nome_usuario  | nome_desenvolvedor | tempo_total_minutos
-            -- ---------------------+----------------+--------------------+---------------------
-            --  Sombras de Solaria  | diego_alves    | Estúdio Aurora     |                 450
-            --  Crônicas de Solaria | camila_rocha   | Estúdio Aurora     |                 420
-            --  Crônicas de Solaria | lucas_silva    | Estúdio Aurora     |                 420
-            --  Rua do Samba        | sofia_nogueira | Pixel Cometa       |                 420
-            --  Colônia Estelar     | larissa_matos  | Valhalla Byte      |                 390
-            -- (5 linhas)
 
     -- #=========================================================#
         
@@ -126,15 +66,6 @@
         SELECT j.nome_jogo, d.nome_desenvolvedor, j.preco_jogo, j.classificacao_etaria
         FROM jogo j JOIN desenvolvedor d ON j.id_desenvolvedor = d.id_desenvolvedor
         WHERE classificacao_etaria = '18+' ORDER BY preco_jogo DESC;
-
-        -- Resultado da Consulta:
-            --      nome_jogo      | nome_desenvolvedor | preco_jogo | classificacao_etaria
-            -- --------------------+--------------------+------------+----------------------
-            --  Sangue e Aço       | Kurogane Works     |     169.90 | 18+
-            --  Eclipse Protocolo  | Aether Forge       |     159.90 | 18+
-            --  Sombras de Solaria | Estúdio Aurora     |     139.90 | 18+
-            --  Abismo Gélido      | Valhalla Byte      |     129.00 | 18+
-            -- (4 linhas)
 
     -- #=========================================================#
         
@@ -147,13 +78,6 @@
         JOIN genero g ON jg.id_genero = g.id_genero
         WHERE g.nome_genero = 'Terror';
 
-        -- Resultado da Consulta:
-            --     nome_jogo     | nome_genero | nome_desenvolvedor
-            -- ------------------+-------------+--------------------
-            --  Sangue e Aço     | Terror      | Kurogane Works
-            --  Jardim das Marés | Terror      | Sol Nascente Lab
-            -- (2 linhas)
-
     -- #=========================================================#
         
         -- Q-008: Retornar jogos que não foram vendidos.
@@ -161,12 +85,6 @@
         SELECT j.nome_jogo, j.data_lancamento, j.preco_jogo
         FROM jogo j LEFT JOIN item_compra ic ON j.id_jogo = ic.id_jogo
         WHERE ic.id_compra IS NULL;
-
-        -- Resultado da Consulta:
-            --      nome_jogo     | data_lancamento | preco_jogo
-            -- -------------------+-----------------+------------
-            --  Fábrica de Sonhos | 2026-11-05      |      44.90
-            -- (1 linha)
 
     -- #=========================================================#
         
@@ -183,39 +101,18 @@
         GROUP BY d.id_desenvolvedor, d.nome_desenvolvedor
         ORDER BY media_preco DESC;
 
-        -- Resultado da Consulta:
-            --  nome_desenvolvedor | qtd_jogos | media_preco | mais_barato | mais_caro
-            -- --------------------+-----------+-------------+-------------+-----------
-            --  Kurogane Works     |         3 |      139.60 |       49.90 |    199.00
-            --  Estúdio Aurora     |         3 |      126.57 |       89.90 |    149.90
-            --  Norte Digital      |         2 |      124.45 |       69.90 |    179.00
-            --  Aether Forge       |         2 |      112.40 |       64.90 |    159.90
-            --  Valhalla Byte      |         3 |      109.47 |       79.90 |    129.00
-            --  Mistral Games      |         2 |       74.90 |       39.90 |    109.90
-            --  Sol Nascente Lab   |         3 |       61.57 |       29.90 |     94.90
-            --  Pixel Cometa       |         3 |       58.23 |       44.90 |     74.90
-
-
     -- #=========================================================#
         
         -- Q-010: Retornar estatísticas da biblioteca dos usuários
         -- por status dos itens (quantidade total de itens e tempo
         -- total em minutos)
 
-        SELECT status_item,
+        SELECT status_item_compra,
         COUNT(*) AS qtd_itens,
         SUM(tempo_total_minutos) AS minutos_totais
         FROM biblioteca 
-        GROUP BY status_item
+        GROUP BY status_item_compra
         ORDER BY qtd_itens DESC;
-
-        -- Resultado da Consulta:
-            --  status_item | qtd_itens | minutos_totais
-            -- -------------+-----------+----------------
-            --  ativa       |        32 |           6245
-            --  reembolsada |         7 |            360
-            --  inativa     |         5 |            800
-            -- (3 linhas)
 
     -- #=========================================================#
         
@@ -230,14 +127,6 @@
         GROUP BY u.id_usuario, u.nome_usuario
         HAVING COUNT(c.id_compra) >= 2 AND SUM(c.valor_total) > 300
         ORDER BY total_gasto DESC;
-
-        -- Resultado da Consulta: 
-            --  nome_usuario  | qtd_compras | total_gasto
-            -- ---------------+-------------+-------------
-            --  lucas_silva   |           3 |      641.71
-            --  larissa_matos |           2 |      567.70
-            --  julia_martins |           2 |      355.31
-            -- (3 linhas)
 
     -- #=========================================================#
         
@@ -254,20 +143,7 @@
         WHERE j.preco_jogo > (SELECT AVG(preco_jogo) FROM jogo)
         GROUP BY j.id_jogo, j.nome_jogo, d.nome_desenvolvedor, j.preco_jogo
         HAVING COUNT(b.avaliacao_nota) >= 1
-        ORDER BY nota_media DESC;
-
-        -- Resultado da Consulta:
-            --       nome_jogo      | nome_desenvolvedor | preco_jogo | qtd_avaliacoes | nota_media
-            -- ---------------------+--------------------+------------+----------------+------------
-            --  Dragões de Cristal  | Mistral Games      |     109.90 |              1 |       5.00
-            --  Abismo Gélido       | Valhalla Byte      |     129.00 |              1 |       5.00
-            --  Crônicas de Solaria | Estúdio Aurora     |     149.90 |              3 |       4.33
-            --  Sombras de Solaria  | Estúdio Aurora     |     139.90 |              2 |       4.00
-            --  Sangue e Aço        | Kurogane Works     |     169.90 |              1 |       4.00
-            --  Colônia Estelar     | Valhalla Byte      |     119.50 |              2 |       3.00
-            --  Lendas do Norte     | Norte Digital      |     179.00 |              1 |       2.00
-            --  Eclipse Protocolo   | Aether Forge       |     159.90 |              1 |       2.00
-            -- (8 linhas)
+        ORDER BY nota_media DESC, j.nome_jogo;
     -- #endregion
 
     -- #=========================================================#

@@ -2,7 +2,7 @@
 --     #=========================================================#
 --     @  PROJETO FINAL DA DISCIPLINA DE BANCO DE DADOS I        @
 --     @  SISTEMA DE BANCO DE DADOS: LOJA DE VIDEOGAMES          @
---     @  DOCENTE: MATEUS COSTA SANCHES                          @
+--     @  DISCENTE: MATEUS COSTA SANCHES                         @
 --     @  PRONTUÁRIO: BI3032558                                  @
 --     #-========================================================#
 --     @  99_limpeza.sql - REMOÇÃO DA ESTRUTURA DO BANCO         @
@@ -28,6 +28,7 @@
         DROP TABLE IF EXISTS usuario;
         DROP TABLE IF EXISTS desenvolvedor;
 
+        \c postgres;
         DROP DATABASE IF EXISTS projeto_final_bd01;
     -- #endregion
 
