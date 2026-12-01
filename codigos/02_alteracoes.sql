@@ -59,7 +59,7 @@
                             ADD COLUMN avaliacao_comentario  VARCHAR(1000),
                             ADD COLUMN data_avaliacao            TIMESTAMP,
                             ADD CONSTRAINT check_avaliacao_nota CHECK (avaliacao_nota BETWEEN 1 AND 5),
-                            ADD CONSTRAINT check_status_item CHECK (status_item IN ('ativo', 'inativo')),
+                            ADD CONSTRAINT check_status_item CHECK (status_item IN ('ativa', 'inativa')),
                             ADD CONSTRAINT check_avaliacao_consistente CHECK ((avaliacao_nota IS NULL AND avaliacao_comentario IS NULL AND data_avaliacao IS NULL)
                                                                                                     OR (avaliacao_nota IS NOT NULL AND data_avaliacao IS NOT NULL));
         -- #endregion

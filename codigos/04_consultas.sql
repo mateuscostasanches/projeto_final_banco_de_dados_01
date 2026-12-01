@@ -107,16 +107,16 @@
         -- por status dos itens (quantidade total de itens e tempo
         -- total em minutos)
 
-        SELECT status_item_compra,
+        SELECT status_item,
         COUNT(*) AS qtd_itens,
         SUM(tempo_total_minutos) AS minutos_totais
         FROM biblioteca 
-        GROUP BY status_item_compra
+        GROUP BY status_item
         ORDER BY qtd_itens DESC;
 
     -- #=========================================================#
         
-        -- Q-011: Retornar usuários com mais de 2 compras com status
+        -- Q-011: Retornar usuários com 2 ou + compras com status
         -- 'concluida' e com mais de 300,00 reais gastos.
 
         SELECT u.nome_usuario,
