@@ -18,8 +18,18 @@ pagamentos e interações entre estes itens.
 Dessa forma, os principais usuários do sistema baseiam-se nos clientes (usuários 
 finais do sistema), que realizam compras, avaliam jogos que jogaram e mudam 
 informações de perfil, desenvolvedoras, que publicam seus jogos, e por fim, 
-administradores do banco de dados, que alteram o status dos demais usuários e 
-conteúdos.
+administradores do banco de dados, que alteram o status dos perfis de usuários 
+e executam consultas no banco.
+
+O banco é composto por 10 tabelas: desenvolvedor, usuario, jogo, genero, 
+jogo_genero, compra, item_compra, pagamento, biblioteca e sessao_jogo.
+
+Estrutura do repositório:
+- codigos/    : scripts SQL (01 a 06 e 99), executados na ordem da Seção 4;
+- diagramas/  : DER (DER_projeto_final.pdf) e Diagrama Lógico 
+                (DL_projeto_final.pdf);
+- relatorio.pdf : relatório completo do projeto;
+- LEIA-ME.txt : este arquivo.
 
 
 
@@ -33,17 +43,27 @@ conteúdos.
 
 3. CRIAÇÃO E CONEXÃO AO BANCO DE DADOS
 --------------------------------------------------------------------------------
-O trecho inicial do script 01_estrutura.sql apresenta a criação do banco de dados
-e a conexão com o banco, abaixo em mais detalhes:
+O próprio script 01_estrutura.sql cria o banco de dados e conecta a ele 
+(comandos CREATE DATABASE projeto_final_bd01 e \c projeto_final_bd01 no início 
+do arquivo). Portanto, NÃO é necessário criar o banco manualmente; se ele já 
+existir, o CREATE DATABASE retornará erro de "banco já existe".
+
 Via terminal (psql):
 
-1. Acessar o PostgreSQL com o usuário padrão;
+1. Abrir o terminal na pasta "codigos" do projeto (para que os comandos \i 
+   encontrem os arquivos);
 
-2. Criar o banco de dados do projeto:
-   CREATE DATABASE projeto_final_bd01;
+2. Acessar o PostgreSQL com o usuário padrão:
+   psql -U postgres
 
-3. Acessar o banco de dados vazio recém-criado:
-   \c projeto_final_bd01
+3. Executar o primeiro script (que cria e conecta ao banco):
+   \i 01_estrutura.sql
+
+IMPORTANTE: todos os scripts devem ser executados na MESMA sessão do psql, 
+pois a conexão ao banco do projeto é feita pelo \c dentro do 01_estrutura.sql. 
+Se cada script for executado em uma sessão separada (por exemplo, 
+"psql -f 02_alteracoes.sql"), será necessário conectar antes ao banco com
+\c projeto_final_bd01 ou usar "psql -d projeto_final_bd01 -f arquivo.sql".
 
 
 
@@ -53,28 +73,31 @@ Para garantir a integridade referencial (chaves estrangeiras e dependências), o
 arquivos devem ser executados na seguinte ordem:
 
 1. [01_estrutura.sql] (DDL)
-   - Cria o banco de dados, define as tabelas, atributos, chaves primárias 
-     e chaves estrangeiras. 
+   - Cria o banco de dados, conecta a ele e define as tabelas, atributos, 
+     chaves primárias, chaves estrangeiras, UNIQUE e NOT NULL.
 
 2. [02_alteracoes.sql] (DDL)
-   - Aplica alterações estruturais (ALTER TABLE) e cria as restrições 
-     (constraints).
+   - Aplica alterações estruturais (ALTER TABLE): adiciona colunas 
+     (classificacao_etaria em jogo e os campos de avaliação em biblioteca), 
+     altera o tipo da coluna descricao e cria as restrições CHECK.
 
 3. [03_dados.sql] (DML)
    - Realiza o povoamento inicial do banco, inserindo registros de todas as
      tabelas.
 
 4. [04_consultas.sql] (DQL)
-   - Executa as consultas de SELECT, JOIN, GROUP BY e as demais para a 
-     validação dos dados.
+   - Executa as 12 consultas (Q-001 a Q-012) com SELECT, JOIN, GROUP BY, HAVING,
+     subconsulta e as demais para a validação dos dados.
 
 5. [05_manipulacao.sql] (DML)
    - Executa operações UPDATE e DELETE simulando o funcionamento dinâmico 
-     do sistema.
+     do sistema. Cada operação exibe o estado antes e depois da alteração.
 
 6. [06_testes_integridade.sql] (DML)
    - Executa comandos inválidos para comprovar que as restrições (PK, FK, 
-     CHECK, UNIQUE, NOT NULL) bloqueiam inconsistências.
+     CHECK, UNIQUE, NOT NULL) bloqueiam inconsistências. 
+   - ATENÇÃO: neste script, as mensagens de ERRO são o resultado ESPERADO. 
+     Cada teste deve ser rejeitado pelo banco, e nenhum dado é inserido.
 
 7. [99_limpeza.sql] (DDL)
    - Remove as tabelas/objetos e apaga o banco de dados para resetar o 
@@ -98,12 +121,16 @@ execute apenas até o script 04_consultas.sql.
 
 6. INSTRUÇÕES PARA REINICIAR O PROJETO (RESET)
 --------------------------------------------------------------------------------
-Para limpar o banco de dados e executar os testes novamente do zero:
+Para limpar o banco de dados e executar os testes novamente do zero (com o psql 
+aberto na pasta "codigos", em uma única sessão):
 
-1. No terminal psql, execute o script de limpeza fornecido no projeto:
+1. Executar o script de limpeza fornecido no projeto. Ele remove as tabelas, 
+   apaga o banco projeto_final_bd01 e deixa a sessão conectada ao banco 
+   "postgres":
    \i 99_limpeza.sql
 
-2. Agora, basta executar novamente a partir do primeiro script:
+2. Executar novamente a partir do primeiro script (o 01 recria o banco e 
+   conecta a ele):
    \i 01_estrutura.sql
    \i 02_alteracoes.sql
    \i 03_dados.sql
