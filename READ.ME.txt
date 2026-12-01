@@ -95,7 +95,7 @@ arquivos devem ser executados na seguinte ordem:
 
 6. [06_testes_integridade.sql] (DML)
    - Executa comandos inválidos para comprovar que as restrições (PK, FK, 
-     CHECK, UNIQUE, NOT NULL) bloqueiam inconsistências. 
+     CHECK, NOT NULL) bloqueiam inconsistências. 
    - ATENÇÃO: neste script, as mensagens de ERRO são o resultado ESPERADO. 
      Cada teste deve ser rejeitado pelo banco, e nenhum dado é inserido.
 
