@@ -129,7 +129,7 @@
                 id_jogo             INTEGER      NOT NULL,
                 data_aquisicao      DATE         NOT NULL DEFAULT CURRENT_DATE,
                 tempo_total_minutos INTEGER      NOT NULL DEFAULT 0,
-                status_item         VARCHAR(20)  NOT NULL DEFAULT 'ativo',
+                status_item         VARCHAR(20)  NOT NULL DEFAULT 'ativa',
 
                 UNIQUE (id_usuario, id_jogo),
                 FOREIGN KEY (id_jogo) REFERENCES jogo (id_jogo),

@@ -152,7 +152,7 @@
     -- #=========================================================#
 
         -- #region ITEM_COMPRA
-        INSERT INTO item_compra (id_compra, id_jogo, preco_unitario, desconto, status_item)
+        INSERT INTO item_compra (id_compra, id_jogo, preco_unitario, desconto, status_item_compra)
         VALUES (1,  1,   149.90,   0.00,        'ativo'),
                (2,  5,   179.00,   0.00,        'ativo'),
                (3,  2,    89.90,  17.98,        'ativo'),
@@ -264,7 +264,7 @@
                (2,   8,  '2026-05-12 19:01:00',  210,  'ativa',        4,     'Fases curtas e fofas, ótimo para relaxar.',                          '2026-05-17 18:00:00'),
                (2,  13,  '2026-05-12 19:01:00',   35,  'ativa',     NULL,      NULL,                                                                                 NULL),
                (8,  14,  '2026-06-20 21:01:00',   45,  'inativa',   NULL,      NULL,                                                                                 NULL), 
-               (14, 11,  '2026-08-15 20:21:00',   95,  'inativo',   NULL,      NULL,                                                                                 NULL),
+               (14, 11,  '2026-08-15 20:21:00',   95,  'inativa',   NULL,      NULL,                                                                                 NULL),
                (1,  10,  '2026-06-06 13:01:00',   15,  'inativa',   NULL,      NULL,                                                                                 NULL),
                (11, 18,  '2026-07-11 23:11:00',  110,  'inativa',   NULL,      NULL,                                                                                 NULL),
                (1,   7,  '2026-08-01 21:01:00',  110,  'ativa',        1,     'Violência exagerada e bugs frequentes, não gostei.',                 '2026-08-03 10:00:00'),
