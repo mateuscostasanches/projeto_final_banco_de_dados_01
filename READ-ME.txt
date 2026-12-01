@@ -25,11 +25,11 @@ O banco é composto por 10 tabelas: desenvolvedor, usuario, jogo, genero,
 jogo_genero, compra, item_compra, pagamento, biblioteca e sessao_jogo.
 
 Estrutura do repositório:
-- codigos/    : scripts SQL (01 a 06 e 99), executados na ordem da Seção 4;
+- codigos/    : scripts SQL (01 a 06 e 99), executados na ordem;
 - diagramas/  : DER (DER_projeto_final.pdf) e Diagrama Lógico 
                 (DL_projeto_final.pdf);
 - relatorio.pdf : relatório completo do projeto;
-- LEIA-ME.txt : este arquivo.
+- READ-ME.txt : este arquivo.
 
 
 
