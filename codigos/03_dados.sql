@@ -27,21 +27,21 @@
 
         -- #region USUARIO
         INSERT INTO usuario (nome_usuario, email_usuario, senha_usuario, pais, saldo_carteira, status_perfil, privacidade_perfil, data_nascimento, data_cadastro)
-        VALUES ('lucas_silva',      'lucas.silva@exemplo.com',      'hash_usr_001',  'Brasil',    150.00,  'ativo',     'público',  '1999-04-12',  '2025-05-01'),
+        VALUES ('lucas_silva',      'lucas.silva@exemplo.com',      'hash_usr_001',  'Brasil',    150.00,  'ativo',     'publico',  '1999-04-12',  '2025-05-01'),
                ('ana_pereira',      'ana.pereira@exemplo.com',      'hash_usr_002',  'Brasil',     35.50,  'ativo',     'privado',  '2001-08-25',  '2025-06-10'),
-               ('rafael_costa',     'rafael.costa@exemplo.com',     'hash_usr_003',  'Portugal',    0.00,  'ativo',     'público',  '1996-11-03',  '2025-07-19'),
-               ('beatriz_lima',     'beatriz.lima@exemplo.com',     'hash_usr_004',  'Brasil',     80.00,  'banido',    'público',  '2002-01-14',  '2025-08-02'),
-               ('diego_alves',      'diego.alves@exemplo.com',      'hash_usr_005',  'Brasil',     12.00,  'ativo',     'público',  '2004-09-30',  '2025-09-12'),
+               ('rafael_costa',     'rafael.costa@exemplo.com',     'hash_usr_003',  'Portugal',    0.00,  'ativo',     'publico',  '1996-11-03',  '2025-07-19'),
+               ('beatriz_lima',     'beatriz.lima@exemplo.com',     'hash_usr_004',  'Brasil',     80.00,  'banido',    'publico',  '2002-01-14',  '2025-08-02'),
+               ('diego_alves',      'diego.alves@exemplo.com',      'hash_usr_005',  'Brasil',     12.00,  'ativo',     'publico',  '2004-09-30',  '2025-09-12'),
                ('camila_rocha',     'camila.rocha@exemplo.com',     'hash_usr_006',  'Canadá',     60.00,  'inativo',   'privado',  '1997-06-21',  '2025-10-01'),
-               ('julia_martins',    'julia.martins@exemplo.com',    'hash_usr_007',  'Brasil',    220.00,  'ativo',     'público',  '1998-03-17',  '2025-10-15'),
+               ('julia_martins',    'julia.martins@exemplo.com',    'hash_usr_007',  'Brasil',    220.00,  'ativo',     'publico',  '1998-03-17',  '2025-10-15'),
                ('pedro_santos',     'pedro.santos@exemplo.com',     'hash_usr_008',  'Brasil',     45.75,  'ativo',     'privado',  '2003-12-05',  '2025-10-28'),
-               ('marina_ferreira',  'marina.ferreira@exemplo.com',  'hash_usr_009',  'Portugal',  300.00,  'ativo',     'público',  '1995-07-09',  '2025-11-04'),
+               ('marina_ferreira',  'marina.ferreira@exemplo.com',  'hash_usr_009',  'Portugal',  300.00,  'ativo',     'publico',  '1995-07-09',  '2025-11-04'),
                ('thiago_oliveira',  'thiago.oliveira@exemplo.com',  'hash_usr_010',  'Brasil',      0.00,  'banido',    'privado',  '2000-02-28',  '2025-11-20'),
-               ('sofia_nogueira',   'sofia.nogueira@exemplo.com',   'hash_usr_011',  'Canadá',     99.99,  'ativo',     'público',  '2005-05-19',  '2025-12-03'),
-               ('gabriel_ramos',    'gabriel.ramos@exemplo.com',    'hash_usr_012',  'Brasil',     18.40,  'inativo',   'público',  '1994-10-11',  '2025-12-18'),
+               ('sofia_nogueira',   'sofia.nogueira@exemplo.com',   'hash_usr_011',  'Canadá',     99.99,  'ativo',     'publico',  '2005-05-19',  '2025-12-03'),
+               ('gabriel_ramos',    'gabriel.ramos@exemplo.com',    'hash_usr_012',  'Brasil',     18.40,  'inativo',   'publico',  '1994-10-11',  '2025-12-18'),
                ('larissa_matos',    'larissa.matos@exemplo.com',    'hash_usr_013',  'Brasil',    510.00,  'ativo',     'privado',  '2007-08-22',  '2026-01-09'),
-               ('bruno_teixeira',   'bruno.teixeira@exemplo.com',   'hash_usr_014',  'Portugal',   75.25,  'ativo',     'público',  '1993-01-30',  '2026-02-14'),
-               ('enzo_barros',      'enzo.barros@exemplo.com',      'hash_usr_015',  'Brasil',     20.00,  'ativo',     'público',  '2011-06-02',  '2026-03-20');
+               ('bruno_teixeira',   'bruno.teixeira@exemplo.com',   'hash_usr_014',  'Portugal',   75.25,  'ativo',     'publico',  '1993-01-30',  '2026-02-14'),
+               ('enzo_barros',      'enzo.barros@exemplo.com',      'hash_usr_015',  'Brasil',     20.00,  'ativo',     'publico',  '2011-06-02',  '2026-03-20');
         -- #endregion
 
     -- #=========================================================#
