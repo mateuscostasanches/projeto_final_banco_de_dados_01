@@ -151,3 +151,20 @@
 -- #endregion
 
     -- #=========================================================#
+
+-- Tabelas Criadas no Banco:
+    \dt
+    --                List of tables
+    --  Esquema |     Nome      |  Tipo  |   Dono
+    -- ---------+---------------+--------+----------
+    --  public  | biblioteca    | tabela | postgres
+    --  public  | compra        | tabela | postgres
+    --  public  | desenvolvedor | tabela | postgres
+    --  public  | genero        | tabela | postgres
+    --  public  | item_compra   | tabela | postgres
+    --  public  | jogo          | tabela | postgres
+    --  public  | jogo_genero   | tabela | postgres
+    --  public  | pagamento     | tabela | postgres
+    --  public  | sessao_jogo   | tabela | postgres
+    --  public  | usuario       | tabela | postgres
+    -- (10 linhas)
